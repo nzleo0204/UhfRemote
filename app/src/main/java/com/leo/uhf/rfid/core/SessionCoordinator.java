@@ -35,7 +35,7 @@ public final class SessionCoordinator {
     private static final String TAG = "UhfReader";
     public static final int WIFI_PORT = ConnectionManager.WIFI_PORT;
 
-    private final ConfigurationBridge configurationGateway;
+    private final ConfigBridge configurationGateway;
     private final InventoryBridge inventoryGateway;
     private final CommandExecutor commandExecutor;
     private final Dispatcher mainThread;
@@ -56,7 +56,7 @@ public final class SessionCoordinator {
     }
 
     SessionCoordinator(TransportBridge transportGateway,
-            ConfigurationBridge configurationGateway,
+            ConfigBridge configurationGateway,
             InventoryBridge inventoryGateway, TagBridge tagGateway,
             SessionDeps dependencies,
             ReaderService connectionServiceHost) {

@@ -31,7 +31,7 @@ final class ConnectionManager {
     private static final Logger LOGGER = Logger.getLogger("UhfReader");
 
     private final TransportBridge transportGateway;
-    private final ConfigurationBridge configurationGateway;
+    private final ConfigBridge configurationGateway;
     private final InventoryBridge inventoryGateway;
     private final ConfigStore configStore;
     private final ConnectionStore connectionStore;
@@ -52,7 +52,7 @@ final class ConnectionManager {
     private volatile boolean sdkInitialized;
 
     ConnectionManager(TransportBridge transportGateway,
-            ConfigurationBridge configurationGateway,
+            ConfigBridge configurationGateway,
             InventoryBridge inventoryGateway,
             ConfigStore configStore,
             ConnectionStore connectionStore,

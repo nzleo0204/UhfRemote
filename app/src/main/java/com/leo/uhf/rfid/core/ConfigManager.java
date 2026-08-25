@@ -2,7 +2,7 @@ package com.leo.uhf.rfid.core;
 
 import com.leo.uhf.rfid.model.*;
 import com.leo.uhf.rfid.storage.ConfigStore;
-import com.leo.uhf.rfid.bridge.ConfigurationBridge;
+import com.leo.uhf.rfid.bridge.ConfigBridge;
 import com.leo.uhf.rfid.core.StatePublisher;
 
 import androidx.annotation.NonNull;
@@ -12,14 +12,14 @@ import androidx.annotation.Nullable;
  * 管理当前读写器参数及按模块型号隔离的持久化缓存。
  */
 public final class ConfigManager {
-    private final ConfigurationBridge gateway;
+    private final ConfigBridge gateway;
     private final ConfigStore cache;
     private final StatePublisher publisher;
 
     private volatile Config configuration;
     private volatile int inventoryMode = 1;
 
-    public ConfigManager(@NonNull ConfigurationBridge gateway,
+    public ConfigManager(@NonNull ConfigBridge gateway,
             @NonNull ConfigStore cache, @NonNull StatePublisher publisher) {
         this.gateway = gateway;
         this.cache = cache;

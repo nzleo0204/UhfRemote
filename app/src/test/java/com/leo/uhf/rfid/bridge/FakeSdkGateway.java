@@ -7,7 +7,7 @@ import com.leo.uhf.rfid.bridge.*;
  * 为 JVM 测试提供不依赖原生库的读写器网关 Fake。
  */
 public final class FakeSdkGateway implements TransportBridge,
-        ConfigurationBridge, InventoryBridge, TagBridge {
+        ConfigBridge, InventoryBridge, TagBridge {
     public int powerStatus;
     public int blfStatus;
     public int sessionStatus;

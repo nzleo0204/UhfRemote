@@ -30,7 +30,7 @@ import java.util.Arrays;
  */
 @SuppressLint("LogNotTimber")
 public final class NativeBridge implements TransportBridge,
-        ConfigurationBridge, InventoryBridge, TagBridge {
+        ConfigBridge, InventoryBridge, TagBridge {
     private static final String TAG = "UhfReader";
     private static final int STATUS_OK = 0;
     private static final int UNSUPPORTED_SERIAL_BAUD_RATE = -68;

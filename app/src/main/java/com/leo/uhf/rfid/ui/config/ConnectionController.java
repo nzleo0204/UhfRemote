@@ -11,7 +11,7 @@ import com.leo.uhf.core.ui.dialog.WaitDialog;
 /**
  * 管理连接进度与参数初始化进度弹窗。
  */
-public final class ConnectionDialogController {
+public final class ConnectionController {
     private static final String CONNECTION_TAG = "reader_connection";
     private static final String DEVICE_INFO_TAG = "reader_device_info";
     private static final String BLE_DEVICES_TAG = "ble_devices";
@@ -19,7 +19,7 @@ public final class ConnectionDialogController {
     private final Fragment fragment;
     private WaitDialog.Builder parameterUpdateDialog;
 
-    public ConnectionDialogController(Fragment fragment) { this.fragment = fragment; }
+    public ConnectionController(Fragment fragment) { this.fragment = fragment; }
 
     public void render(State state, Session session) {
         if (isConnecting(state.getPhase())) {

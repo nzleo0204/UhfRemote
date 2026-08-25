@@ -40,8 +40,8 @@ import com.leo.uhf.rfid.ui.config.DeviceInfoDialog;
 import com.leo.uhf.core.ui.dialog.MessageDialog;
 import com.leo.uhf.core.ui.dialog.SelectDialog;
 import com.leo.uhf.rfid.ui.config.InventoryRangeDialog;
-import com.leo.uhf.rfid.ui.config.ConnectionDialogController;
-import com.leo.uhf.rfid.ui.config.SettingDialogController;
+import com.leo.uhf.rfid.ui.config.ConnectionController;
+import com.leo.uhf.rfid.ui.config.SettingController;
 import com.leo.uhf.rfid.ui.connection.SerialConfigDialog;
 import com.leo.uhf.rfid.ui.common.RfidFragment;
 import com.leo.uhf.core.ui.widget.IpAddressInputView;
@@ -95,8 +95,8 @@ public final class ConfigFragment extends RfidFragment implements Observer {
     private Config configuration;
     private State readerState = State.disconnected();
     private boolean bindingUi;
-    private ConnectionDialogController connectionDialogs;
-    private SettingDialogController settingDialogs;
+    private ConnectionController connectionDialogs;
+    private SettingController settingDialogs;
     private int powerProgressBeforeDrag;
     private int imeInsetBottom;
     private int configScrollBaseBottomPadding;
@@ -108,8 +108,8 @@ public final class ConfigFragment extends RfidFragment implements Observer {
 
     @Override
     protected void initView() {
-        connectionDialogs = new ConnectionDialogController(this);
-        settingDialogs = new SettingDialogController(this, this::runOnViewThread,
+        connectionDialogs = new ConnectionController(this);
+        settingDialogs = new SettingController(this, this::runOnViewThread,
                 message -> toast(message));
         statusView = findViewById(R.id.tv_config_status);
         disconnectReasonView = findViewById(R.id.tv_config_disconnect_reason);

@@ -16,7 +16,7 @@ import com.leo.uhf.R;
 import com.leo.uhf.core.aop.SingleClick;
 import com.leo.uhf.core.ui.dialog.StyleDialog;
 import com.leo.uhf.rfid.transport.SerialConfig;
-import com.leo.uhf.rfid.storage.MmkvSerialConfigStore;
+import com.leo.uhf.rfid.storage.SerialStore;
 import com.leo.uhf.rfid.storage.SerialConfigStore;
 import com.leo.uhf.rfid.model.ModuleSubtype;
 
@@ -32,7 +32,7 @@ public final class SerialConfigDialog {
         @Nullable private OnListener listener;
 
         public Builder(@NonNull Context context) {
-            this(context, new MmkvSerialConfigStore());
+            this(context, new SerialStore());
         }
 
         public Builder(@NonNull Context context, @NonNull SerialConfigStore configStore) {

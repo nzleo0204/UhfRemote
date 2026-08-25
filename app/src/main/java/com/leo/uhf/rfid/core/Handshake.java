@@ -32,7 +32,7 @@ final class Handshake {
      * 执行基础握手并读取设备参数。
      */
     static Result perform(TransportBridge transport,
-            ConfigurationBridge configuration, InventoryBridge inventory)
+            ConfigBridge configuration, InventoryBridge inventory)
             throws ReaderException {
         ModuleInfo info = readModuleInfoAfterStoppingInventory(transport, inventory);
         if (info.subtype == ModuleSubtype.UNKNOWN) {
@@ -58,7 +58,7 @@ final class Handshake {
      * 执行带分步进度通知和缓存回退的完整握手。
      */
     static Result perform(TransportBridge transport,
-            ConfigurationBridge configuration, InventoryBridge inventory,
+            ConfigBridge configuration, InventoryBridge inventory,
             ConfigStore cache, Consumer<Progress> progress)
             throws ReaderException {
         return perform(transport, configuration, inventory, cache, progress, null);
@@ -68,7 +68,7 @@ final class Handshake {
      * 执行完整握手；串口直连模块不调用 RM70xx 专用板卡信息接口。
      */
     static Result perform(TransportBridge transport,
-            ConfigurationBridge configuration, InventoryBridge inventory,
+            ConfigBridge configuration, InventoryBridge inventory,
             ConfigStore cache, Consumer<Progress> progress,
             @Nullable ConnectionType transportType)
             throws ReaderException {
@@ -108,7 +108,7 @@ final class Handshake {
     /**
      * 分步骤读取设备参数；单项读取失败时使用对应模块的缓存值。
      */
-    static Config readConfigurationStepwise(ConfigurationBridge gateway,
+    static Config readConfigurationStepwise(ConfigBridge gateway,
             ModuleSubtype subtype, ConfigStore cache,
             Consumer<Progress> progress) {
         Config fallback = cache.loadConfiguration(subtype);

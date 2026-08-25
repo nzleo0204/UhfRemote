@@ -26,7 +26,7 @@ import com.leo.uhf.rfid.model.State;
 import com.leo.uhf.rfid.model.Tag;
 import com.leo.uhf.rfid.model.TagReadResult;
 import com.leo.uhf.rfid.model.TagProtocol;
-import com.leo.uhf.rfid.core.SingleTagReadFormatter;
+import com.leo.uhf.rfid.core.TagReadFormatter;
 import com.leo.uhf.core.ui.dialog.MessageDialog;
 import com.leo.uhf.rfid.ui.common.MaskPanel;
 import com.leo.uhf.rfid.ui.common.RfidFragment;
@@ -340,7 +340,7 @@ public final class TagFragment extends RfidFragment implements Observer {
             int requestedLength) {
         lastReadBankPosition = bankPosition;
         readResultPanel.setVisibility(View.VISIBLE);
-        SingleTagReadFormatter.Presentation presentation = SingleTagReadFormatter.format(
+        TagReadFormatter.Presentation presentation = TagReadFormatter.format(
                 result, protocol, bankPosition, requestedLength);
         dataLabelView.setText(presentation.bankLabel);
         readDataView.setText(presentation.dataHex);
@@ -371,7 +371,7 @@ public final class TagFragment extends RfidFragment implements Observer {
     }
 
     private int defaultReadLength(TagProtocol protocol, int bankPosition) {
-        return SingleTagReadFormatter.defaultLength(protocol, bankPosition);
+        return TagReadFormatter.defaultLength(protocol, bankPosition);
     }
 
     private void fillMaskFromReadData() {

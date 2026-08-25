@@ -2,7 +2,7 @@ package com.leo.uhf.rfid.core;
 
 import com.leo.uhf.rfid.model.*;
 import com.leo.uhf.rfid.storage.ConfigStore;
-import com.leo.uhf.rfid.bridge.ConfigurationBridge;
+import com.leo.uhf.rfid.bridge.ConfigBridge;
 import com.leo.uhf.rfid.bridge.InventoryBridge;
 import com.leo.uhf.rfid.core.StatePublisher;
 import com.leo.uhf.rfid.util.ChipFormatter;
@@ -20,7 +20,7 @@ public final class InventoryController {
     private static final int STATUS_UNSUPPORTED = -1001;
 
     private final InventoryBridge gateway;
-    private final ConfigurationBridge configurationGateway;
+    private final ConfigBridge configurationGateway;
     private final ConfigStore cache;
     private final StatePublisher publisher;
     private final BiConsumer<Runnable, Long> delayedDispatcher;
@@ -33,7 +33,7 @@ public final class InventoryController {
     private volatile boolean maskApplied;
 
     public InventoryController(@NonNull InventoryBridge gateway,
-            @NonNull ConfigurationBridge configurationGateway,
+            @NonNull ConfigBridge configurationGateway,
             @NonNull ConfigStore cache, @NonNull StatePublisher publisher,
             @NonNull BiConsumer<Runnable, Long> delayedDispatcher) {
         this.gateway = gateway;

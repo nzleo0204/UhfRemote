@@ -7,7 +7,7 @@ import com.leo.uhf.rfid.model.ModuleSubtype;
 import com.tencent.mmkv.MMKV;
 
 /** 使用 MMKV 保存最近一次串口连接参数。 */
-public final class MmkvSerialConfigStore implements SerialConfigStore {
+public final class SerialStore implements SerialConfigStore {
     private static final String MMKV_ID = "reader_serial_connection";
     private static final String KEY_PORT = "port";
     private static final String KEY_BAUD = "baud";
@@ -16,7 +16,7 @@ public final class MmkvSerialConfigStore implements SerialConfigStore {
 
     private final MMKV storage;
 
-    public MmkvSerialConfigStore() {
+    public SerialStore() {
         storage = MMKV.mmkvWithID(MMKV_ID);
     }
 

@@ -5,7 +5,7 @@ import com.leo.uhf.rfid.model.*;
 /**
  * 定义读写器参数读取与设置的底层能力。
  */
-public interface ConfigurationBridge {
+public interface ConfigBridge {
     Config readConfiguration(ModuleSubtype subtype) throws ReaderException;
     int setProtocol(TagProtocol protocol);
     int setPowerTenthsDbm(int powerTenthsDbm);

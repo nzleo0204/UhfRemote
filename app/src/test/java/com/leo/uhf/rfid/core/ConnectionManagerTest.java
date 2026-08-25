@@ -12,7 +12,7 @@ import com.leo.uhf.rfid.model.*;
 import com.leo.uhf.rfid.core.ConfigManager;
 import com.leo.uhf.rfid.storage.ConfigStore;
 import com.leo.uhf.rfid.storage.ConnectionStore;
-import com.leo.uhf.rfid.bridge.ConfigurationBridge;
+import com.leo.uhf.rfid.bridge.ConfigBridge;
 import com.leo.uhf.rfid.bridge.InventoryBridge;
 import com.leo.uhf.rfid.bridge.TagBridge;
 import com.leo.uhf.rfid.bridge.TransportBridge;
@@ -284,7 +284,7 @@ public class ConnectionManagerTest {
     }
 
     private static final class TestGateway implements TransportBridge,
-            ConfigurationBridge, InventoryBridge, TagBridge {
+            ConfigBridge, InventoryBridge, TagBridge {
         private final AtomicInteger closeNetworkCalls = new AtomicInteger();
         private final AtomicInteger openSerialCalls = new AtomicInteger();
         private final AtomicInteger closeSerialCalls = new AtomicInteger();

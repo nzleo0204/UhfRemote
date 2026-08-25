@@ -19,13 +19,13 @@ import java.util.function.Supplier;
 /**
  * 管理读写器设置共用的确认、进度、失败和回滚流程。
  */
-public final class SettingDialogController {
+public final class SettingController {
     private final Fragment fragment;
     private final Consumer<Runnable> uiDispatcher;
     private final Consumer<CharSequence> toast;
     private WaitDialog.Builder waitDialog;
 
-    public SettingDialogController(Fragment fragment, Consumer<Runnable> uiDispatcher,
+    public SettingController(Fragment fragment, Consumer<Runnable> uiDispatcher,
             Consumer<CharSequence> toast) {
         this.fragment = fragment;
         this.uiDispatcher = uiDispatcher;

@@ -111,7 +111,7 @@ public class HandshakeTest {
     }
 
     private static final class FakeGateway implements TransportBridge,
-            ConfigurationBridge, InventoryBridge, TagBridge {
+            ConfigBridge, InventoryBridge, TagBridge {
         boolean protocolSelected;
         boolean inventoryConfigured;
         boolean stopInventoryCalled;

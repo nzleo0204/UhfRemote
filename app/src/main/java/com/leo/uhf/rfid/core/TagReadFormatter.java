@@ -8,7 +8,7 @@ import com.leo.uhf.rfid.util.HexCodec;
 import androidx.annotation.NonNull;
 
 /** Pure defaults and presentation rules for single-tag reads. */
-public final class SingleTagReadFormatter {
+public final class TagReadFormatter {
     public static final class Presentation {
         public final String bankLabel;
         public final String dataHex;
@@ -26,7 +26,7 @@ public final class SingleTagReadFormatter {
         }
     }
 
-    private SingleTagReadFormatter() {}
+    private TagReadFormatter() {}
 
     public static int defaultLength(@NonNull TagProtocol protocol, int bankPosition) {
         if (protocol == TagProtocol.ISO_18000_6C) {
