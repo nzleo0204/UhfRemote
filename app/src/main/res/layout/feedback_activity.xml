@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@color/rfid_page_bg"
     android:fillViewport="true"
-    tools:context=".demo.feedback.ui.FeedbackActivity">
+    tools:context=".demo.feedback.FeedbackActivity">
 
     <LinearLayout
         android:layout_width="match_parent"

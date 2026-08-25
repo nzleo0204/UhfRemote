@@ -2,13 +2,13 @@ package com.leo.uhf.app.navigation;
 
 import android.content.Context;
 import androidx.annotation.NonNull;
-import com.leo.uhf.demo.common.navigation.BusinessNavigator;
-import com.leo.uhf.demo.feedback.ui.FeedbackActivity;
-import com.leo.uhf.demo.order.ui.OrderListActivity;
-import com.leo.uhf.demo.shipment.ui.ShipmentQueryActivity;
+import com.leo.uhf.demo.common.DemoNavigation;
+import com.leo.uhf.demo.feedback.FeedbackActivity;
+import com.leo.uhf.demo.order.OrderListActivity;
+import com.leo.uhf.demo.shipment.ShipmentQueryActivity;
 
 /** Application-owned destinations for independently packaged business features. */
-public final class AppNavigator implements BusinessNavigator {
+public final class AppNavigator implements DemoNavigation.Navigator {
     @Override
     public void openOrders(@NonNull Context context) {
         OrderListActivity.start(context);

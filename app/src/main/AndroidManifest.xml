@@ -75,19 +75,19 @@
             android:foregroundServiceType="connectedDevice" />
 
         <activity
-            android:name=".demo.order.ui.OrderListActivity"
+            android:name=".demo.order.OrderListActivity"
             android:exported="false"
             android:label="@string/order_progress_title"
             android:launchMode="singleTop" />
 
         <activity
-            android:name=".demo.shipment.ui.ShipmentQueryActivity"
+            android:name=".demo.shipment.ShipmentQueryActivity"
             android:exported="false"
             android:label="@string/shipment_query_title"
             android:launchMode="singleTop" />
 
         <activity
-            android:name=".demo.feedback.ui.FeedbackActivity"
+            android:name=".demo.feedback.FeedbackActivity"
             android:exported="false"
             android:label="@string/feedback_title"
             android:launchMode="singleTop"

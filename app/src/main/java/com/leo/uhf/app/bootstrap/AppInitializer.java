@@ -13,11 +13,9 @@ import com.hjq.core.manager.ActivityManager;
 import com.hjq.http.EasyConfig;
 import com.hjq.toast.Toaster;
 import com.leo.uhf.R;
-import com.leo.uhf.app.composition.RepositoryProvider;
 import com.leo.uhf.app.crash.CrashHandler;
 import com.leo.uhf.app.navigation.AppNavigator;
-import com.leo.uhf.demo.common.data.BusinessRepositories;
-import com.leo.uhf.demo.common.navigation.BusinessNavigation;
+import com.leo.uhf.demo.common.DemoNavigation;
 import com.leo.uhf.core.network.http.model.RequestHandler;
 import com.leo.uhf.core.network.http.model.RequestServer;
 import com.leo.uhf.core.util.AppConfig;
@@ -46,8 +44,7 @@ public final class AppInitializer {
     public static void initializeApplication(@NonNull Application application) {
         MMKV.initialize(application);
         ThemeModeManager.applyStoredMode();
-        BusinessRepositories.initialize(new RepositoryProvider());
-        BusinessNavigation.initialize(new AppNavigator());
+        DemoNavigation.initialize(new AppNavigator());
 
         ScanConfiguration scanConfiguration = new ScanConfiguration()
                 .setScannerType(ScannerType.LE)

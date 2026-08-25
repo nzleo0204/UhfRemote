@@ -21,10 +21,10 @@ import com.leo.uhf.core.ui.base.BaseFragment;
 import com.leo.uhf.core.ui.adapter.NavigationAdapter;
 import com.leo.uhf.core.ui.adapter.NavigationAdapter.NavigationItem;
 import com.leo.uhf.rfid.ui.inventory.InventoryFragment;
-import com.leo.uhf.demo.auth.ui.MineFragment;
+import com.leo.uhf.demo.auth.MineFragment;
 import com.leo.uhf.rfid.ui.config.ConfigFragment;
 import com.leo.uhf.rfid.ui.tag.TagFragment;
-import com.leo.uhf.demo.stock.ui.StockListFragment;
+import com.leo.uhf.demo.stock.StockListFragment;
 import com.leo.uhf.rfid.core.Session;
 
 /**
