@@ -10,11 +10,11 @@ import android.widget.TextView;
 import androidx.core.content.ContextCompat;
 import com.leo.uhf.R;
 import com.leo.uhf.core.aop.SingleClick;
-import com.leo.uhf.core.ui.base.BaseFragment;
+import com.leo.uhf.core.base.BaseFragment;
 import com.leo.uhf.demo.common.DataCallback;
 import com.leo.uhf.demo.common.DemoNavigation;
-import com.leo.uhf.core.ui.base.BaseActivity;
-import com.leo.uhf.core.ui.dialog.SelectDialog;
+import com.leo.uhf.core.base.BaseActivity;
+import com.leo.uhf.core.widget.SelectDialog;
 import com.leo.uhf.core.util.ThemeModeManager;
 import com.tencent.mmkv.MMKV;
 

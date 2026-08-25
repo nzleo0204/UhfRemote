@@ -8,7 +8,7 @@
     app:cardBackgroundColor="@color/white"
     app:cardCornerRadius="@dimen/dialog_ui_round_size"
     app:cardElevation="0px"
-    tools:context=".core.ui.dialog.StyleDialog">
+    tools:context=".core.widget.StyleDialog">
 
     <LinearLayout
         android:id="@+id/ll_ui_container"

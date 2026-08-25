@@ -12,7 +12,7 @@ import com.gyf.immersionbar.BarHide;
 import com.gyf.immersionbar.ImmersionBar;
 import com.hjq.custom.widget.view.SlantedTextView;
 import com.leo.uhf.R;
-import com.leo.uhf.core.ui.base.BaseActivity;
+import com.leo.uhf.core.base.BaseActivity;
 import com.leo.uhf.app.MainActivity;
 import com.leo.uhf.app.bootstrap.AppInitializer;
 import com.leo.uhf.core.util.AppConfig;

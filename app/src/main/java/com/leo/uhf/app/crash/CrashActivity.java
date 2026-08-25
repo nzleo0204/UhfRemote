@@ -27,7 +27,7 @@ import com.hjq.core.tools.AndroidVersion;
 import com.leo.uhf.R;
 import com.leo.uhf.core.aop.SingleClick;
 import com.leo.uhf.app.restart.RestartActivity;
-import com.leo.uhf.core.ui.base.BaseActivity;
+import com.leo.uhf.core.base.BaseActivity;
 import com.leo.uhf.core.util.AppConfig;
 import com.hjq.device.compat.DeviceBrand;
 import com.hjq.device.compat.DeviceMarketName;

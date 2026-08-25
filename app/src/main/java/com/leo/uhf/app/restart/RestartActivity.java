@@ -6,7 +6,7 @@ import android.content.Intent;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
 import com.leo.uhf.R;
-import com.leo.uhf.core.ui.base.BaseActivity;
+import com.leo.uhf.core.base.BaseActivity;
 import com.leo.uhf.app.MainActivity;
 import com.leo.uhf.app.splash.SplashActivity;
 
