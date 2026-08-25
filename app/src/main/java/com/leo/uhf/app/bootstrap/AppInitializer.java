@@ -28,9 +28,9 @@ import com.leo.uhf.core.util.ThemeModeManager;
 import com.leo.uhf.core.util.TitleBarStyle;
 import com.leo.uhf.core.util.ToastInterceptor;
 import com.leo.uhf.core.util.ToastStyle;
-import com.leo.uhf.rfid.core.ReaderSessionManager;
-import com.leo.uhf.rfid.core.ReaderProgress;
-import com.leo.uhf.rfid.service.ReaderServiceNotificationConfig;
+import com.leo.uhf.rfid.core.Session;
+import com.leo.uhf.rfid.core.Progress;
+import com.leo.uhf.rfid.service.NotificationConfig;
 import com.leo.uhf.app.MainActivity;
 import com.scwang.smart.refresh.layout.SmartRefreshLayout;
 import com.tencent.bugly.library.Bugly;
@@ -97,8 +97,8 @@ public final class AppInitializer {
     }
 
     public static void initializeReader(@NonNull Application application) {
-        ReaderSessionManager.initialize(application, progress -> application.getString(
-                readerProgressText(progress)), new ReaderServiceNotificationConfig(
+        Session.initialize(application, progress -> application.getString(
+                readerProgressText(progress)), new NotificationConfig(
                 R.mipmap.launcher_ic,
                 application.getString(R.string.reader_service_channel_name),
                 application.getString(R.string.reader_service_connected),
@@ -108,7 +108,7 @@ public final class AppInitializer {
                 new android.content.Intent(application, MainActivity.class)));
     }
 
-    private static int readerProgressText(ReaderProgress progress) {
+    private static int readerProgressText(Progress progress) {
         return switch (progress) {
             case VERIFYING_MODULE -> R.string.reader_verifying_detail;
             case UPDATING_PARAMETERS -> R.string.handshake_updating_params;

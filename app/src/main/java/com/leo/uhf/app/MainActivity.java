@@ -16,16 +16,16 @@ import com.gyf.immersionbar.ImmersionBar;
 import com.hjq.base.BasePagerAdapter;
 import com.hjq.core.tools.DoubleClickHelper;
 import com.leo.uhf.R;
-import com.leo.uhf.rfid.ui.common.ReaderAwareActivity;
+import com.leo.uhf.rfid.ui.common.RfidActivity;
 import com.leo.uhf.core.ui.base.BaseFragment;
 import com.leo.uhf.core.ui.adapter.NavigationAdapter;
 import com.leo.uhf.core.ui.adapter.NavigationAdapter.NavigationItem;
 import com.leo.uhf.rfid.ui.inventory.InventoryFragment;
 import com.leo.uhf.demo.auth.ui.MineFragment;
-import com.leo.uhf.rfid.ui.config.ReaderConfigFragment;
-import com.leo.uhf.rfid.ui.tag.SingleTagFragment;
+import com.leo.uhf.rfid.ui.config.ConfigFragment;
+import com.leo.uhf.rfid.ui.tag.TagFragment;
 import com.leo.uhf.demo.stock.ui.StockListFragment;
-import com.leo.uhf.rfid.core.ReaderSessionManager;
+import com.leo.uhf.rfid.core.Session;
 
 /**
  * 应用主界面
@@ -44,7 +44,7 @@ import com.leo.uhf.rfid.core.ReaderSessionManager;
 
 
  */
-public final class MainActivity extends ReaderAwareActivity
+public final class MainActivity extends RfidActivity
         implements NavigationAdapter.OnNavigationListener {
 
     private static final String TAG = "UhfRemote/Home";
@@ -56,7 +56,7 @@ public final class MainActivity extends ReaderAwareActivity
 
     private NavigationAdapter navigationAdapter;
     private BasePagerAdapter<BaseFragment<?>> pagerAdapter;
-    private ReaderSessionManager readerSession;
+    private Session readerSession;
     private int selectedPage;
     private final ViewPager.SimpleOnPageChangeListener pageChangeListener =
             new ViewPager.SimpleOnPageChangeListener() {
@@ -73,7 +73,7 @@ public final class MainActivity extends ReaderAwareActivity
             };
 
     public static void start(@NonNull Context context) {
-        start(context, ReaderConfigFragment.class);
+        start(context, ConfigFragment.class);
     }
 
     public static void start(@NonNull Context context, @NonNull Class<? extends BaseFragment<?>> fragmentClass) {
@@ -122,11 +122,11 @@ public final class MainActivity extends ReaderAwareActivity
     @Override
     protected void initData() {
         Log.d(TAG, "初始化主界面数据，加载 Fragment");
-        readerSession = ReaderSessionManager.getInstance(getApplication());
+        readerSession = Session.getInstance(getApplication());
         pagerAdapter = new BasePagerAdapter<>(this);
-        pagerAdapter.addFragment(ReaderConfigFragment.newInstance());
+        pagerAdapter.addFragment(ConfigFragment.newInstance());
         pagerAdapter.addFragment(InventoryFragment.newInstance());
-        pagerAdapter.addFragment(SingleTagFragment.newInstance());
+        pagerAdapter.addFragment(TagFragment.newInstance());
         pagerAdapter.addFragment(StockListFragment.newInstance());
         pagerAdapter.addFragment(MineFragment.newInstance());
         viewPager.setAdapter(pagerAdapter);
