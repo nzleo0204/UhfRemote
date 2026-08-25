@@ -10,8 +10,6 @@ import com.hjq.core.manager.ActivityManager;
 import com.hjq.toast.Toaster;
 import com.leo.uhf.R;
 import com.leo.uhf.app.crash.CrashHandler;
-import com.leo.uhf.app.navigation.AppNavigator;
-import com.leo.uhf.demo.common.DemoNavigation;
 import com.leo.uhf.core.util.AppConfig;
 import com.leo.uhf.rfid.core.Session;
 import com.leo.uhf.rfid.core.Progress;
@@ -27,8 +25,6 @@ public final class AppInitializer {
 
     public static void initializeApplication(@NonNull Application application) {
         MMKV.initialize(application);
-        DemoNavigation.initialize(new AppNavigator());
-
         ScanConfiguration scanConfiguration = new ScanConfiguration()
                 .setScannerType(ScannerType.LE)
                 .setScanPeriodMillis(15_000)

@@ -1,25 +1,32 @@
 # UhfRemote
 
-UHF RFID 读写器 Android 示例：`com.leo.uhf.rfid` 提供可复用的连接和标签操作能力，`com.leo.uhf.demo` 提供可替换的 Mock 业务页面。
+UHF RFID 读写器 Android 示例：`com.leo.uhf.rfid` 提供可复用的连接和标签操作能力，`com.leo.uhf.demo` 提供可替换的 Mock 业务页面。应用入口与业务示例已经解耦，客户可以只保留 RFID 能力层。
 
 ## 这个项目包含什么
 
 | 层 | 包 | 作用 | 客户如何处理 |
 | --- | --- | --- | --- |
 | RFID 能力 | `com.leo.uhf.rfid` | 读写器连接、设备配置、盘点和标签读写 | **整包复用** |
-| 通用框架 | `com.leo.uhf.core` | 页面基类、网络、权限和工具 | 按需取用 |
+| 通用框架 | `com.leo.uhf.core` | 页面基类、适配器、通用弹窗和少量工具 | 按需取用 |
 | 业务 Demo | `com.leo.uhf.demo` | 库存、订单、发货、反馈和我的页面；均为 Mock 数据 | 参考交互后删除 |
-| 应用壳 | `com.leo.uhf.app` | 启动、导航和崩溃处理 | 参考 |
+| 应用壳 | `com.leo.uhf.app` | 启动、RFID 导航和崩溃处理，不依赖 `demo` | 参考 |
 
 ## 项目结构
 
 ```text
 app/src/main/java/com/leo/uhf/
-├── app/            应用壳：启动、导航、崩溃处理
-├── core/           通用框架：BaseActivity/Adapter、网络、权限、工具
-├── demo/           业务示例（Mock 数据）：auth/order/shipment/stock/feedback
+├── app/            应用壳：启动、RFID 导航、崩溃处理
+├── core/           精简通用层
+│   ├── base/       BaseActivity、BaseFragment
+│   ├── adapter/    RFID 导航适配器
+│   └── widget/     通用弹窗和控件
+├── demo/           独立业务示例：DemoMainActivity、auth/order/shipment/stock/feedback
 └── rfid/           RFID 能力层
-    ├── ui/         盘点、单标签、配置、连接页面
+    ├── common/     RFID Activity/Fragment 基类
+    ├── config/     连接、功率、协议、盘点区域和设备信息配置
+    ├── connection/ BLE 设备与串口连接组件
+    ├── inventory/  批量盘点页面
+    ├── tag/        单标签读写页面
     ├── core/       会话、连接、配置、盘点、标签操作
     ├── bridge/     Native SDK 桥接
     ├── transport/  BLE、Wi-Fi、串口
@@ -44,7 +51,9 @@ app/src/main/java/com/leo/uhf/
 
 ## 集成到你的项目
 
-复制 `com.leo.uhf.rfid`，并按项目需要带上它依赖的 `com.leo.uhf.core` 工具和资源。应用启动时调用 `Session.initialize(application)`，业务页面通过 `Session` 获取进程级会话。
+复制 `com.leo.uhf.rfid`，并按项目需要带上它依赖的 `com.leo.uhf.core` 基类、适配器、弹窗和资源。`app` 不依赖 `demo`；业务示例入口是 `com.leo.uhf.demo.DemoMainActivity`，客户可以整体删除 `demo` 包。
+
+`core` 中未使用的网络封装、自定义权限体系、刷新控件样式和冗余 AOP 已移除。需要网络请求时，请在业务工程中按实际 API 选择 Retrofit/OkHttp 等实现，不要把示例业务耦合回 RFID 能力层。
 
 ```java
 import com.leo.uhf.rfid.core.Observer;
@@ -74,6 +83,8 @@ session.startInventory();
 ```
 
 BLE 和串口分别使用 `Session.connectBle(Device)` 与 `Session.connectSerial(SerialConfig)`。如果目标硬件需要控制串口上电，实现 `SerialPowerController` 并调用带该参数的 `connectSerial` 重载；连接协议仍由 Linkage SDK 负责。
+
+如需单独打开业务示例，可通过隐式 Intent action `com.leo.uhf.action.OPEN_DEMO` 启动 `DemoMainActivity`。RFID 主入口仍由 `SplashActivity` 进入 `MainActivity`。
 
 ## 串口连接配置
 

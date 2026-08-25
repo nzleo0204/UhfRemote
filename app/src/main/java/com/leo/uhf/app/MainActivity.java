@@ -21,10 +21,8 @@ import com.leo.uhf.core.base.BaseFragment;
 import com.leo.uhf.core.adapter.NavigationAdapter;
 import com.leo.uhf.core.adapter.NavigationAdapter.NavigationItem;
 import com.leo.uhf.rfid.inventory.InventoryFragment;
-import com.leo.uhf.demo.auth.MineFragment;
 import com.leo.uhf.rfid.config.ConfigFragment;
 import com.leo.uhf.rfid.tag.TagFragment;
-import com.leo.uhf.demo.stock.StockListFragment;
 import com.leo.uhf.rfid.core.Session;
 
 /**
@@ -34,8 +32,7 @@ import com.leo.uhf.rfid.core.Session;
  * - 配置页：Reader 连接和参数配置
  * - 盘点页：批量标签盘点
  * - 单标签页：单个标签读写操作
- * - 库存页：实时库存查询
- * - 我的页：业务功能入口
+ * - 连接配置页：Reader 连接和参数配置
  *
  * 平板设备使用侧边导航栏（layout-sw600dp-land）
  *
@@ -103,10 +100,6 @@ public final class MainActivity extends RfidActivity
                 ContextCompat.getDrawable(this, R.drawable.rfid_nav_inventory_ic)));
         navigationAdapter.addItem(new NavigationItem(getString(R.string.home_nav_tag),
                 ContextCompat.getDrawable(this, R.drawable.rfid_nav_tag_ic)));
-        navigationAdapter.addItem(new NavigationItem(getString(R.string.home_nav_stock),
-                ContextCompat.getDrawable(this, R.drawable.rfid_nav_shipment_ic)));
-        navigationAdapter.addItem(new NavigationItem(getString(R.string.home_nav_mine),
-                ContextCompat.getDrawable(this, R.drawable.rfid_nav_mine_ic)));
         navigationAdapter.setOnNavigationListener(this);
         navigationView.setAdapter(navigationAdapter);
 
@@ -127,8 +120,6 @@ public final class MainActivity extends RfidActivity
         pagerAdapter.addFragment(ConfigFragment.newInstance());
         pagerAdapter.addFragment(InventoryFragment.newInstance());
         pagerAdapter.addFragment(TagFragment.newInstance());
-        pagerAdapter.addFragment(StockListFragment.newInstance());
-        pagerAdapter.addFragment(MineFragment.newInstance());
         viewPager.setAdapter(pagerAdapter);
         viewPager.addOnPageChangeListener(pageChangeListener);
 
@@ -182,7 +173,6 @@ public final class MainActivity extends RfidActivity
             case 1:
             case 2:
             case 3:
-            case 4:
                 viewPager.setCurrentItem(fragmentIndex);
                 navigationAdapter.setSelectedPosition(fragmentIndex);
                 break;
@@ -208,7 +198,6 @@ public final class MainActivity extends RfidActivity
             case 1:
             case 2:
             case 3:
-            case 4:
                 viewPager.setCurrentItem(position);
                 return true;
             default:

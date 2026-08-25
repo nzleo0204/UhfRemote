@@ -1,4 +1,4 @@
-package com.leo.uhf.rfid.ui.inventory;
+package com.leo.uhf.rfid.inventory;
 
 import static org.junit.Assert.assertEquals;
 

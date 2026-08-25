@@ -22,7 +22,7 @@ import java.util.Locale;
 /**
  * 展示当前读写器模块版本、连接方式和运行参数。
  */
-public final class DeviceInfoDialog extends DialogFragment implements Observer {
+public final class DeviceInfoSheet extends DialogFragment implements Observer {
     private Session session;
 
     @NonNull

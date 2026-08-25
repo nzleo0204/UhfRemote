@@ -36,12 +36,10 @@ import com.leo.uhf.rfid.model.TagProtocol;
 import com.leo.uhf.rfid.model.ConnectionType;
 import com.leo.uhf.rfid.transport.SerialConfig;
 import com.leo.uhf.rfid.connection.BleDeviceSheet;
-import com.leo.uhf.rfid.config.DeviceInfoDialog;
+import com.leo.uhf.rfid.config.DeviceInfoSheet;
 import com.leo.uhf.core.widget.MessageDialog;
 import com.leo.uhf.core.widget.SelectDialog;
 import com.leo.uhf.rfid.config.InventoryRangeDialog;
-import com.leo.uhf.rfid.config.ConnectionController;
-import com.leo.uhf.rfid.config.SettingController;
 import com.leo.uhf.rfid.connection.SerialConfigDialog;
 import com.leo.uhf.rfid.common.RfidFragment;
 import com.leo.uhf.rfid.config.IpAddressInputView;
@@ -95,8 +93,7 @@ public final class ConfigFragment extends RfidFragment implements Observer {
     private Config configuration;
     private State readerState = State.disconnected();
     private boolean bindingUi;
-    private ConnectionController connectionDialogs;
-    private SettingController settingDialogs;
+    private ConfigCoordinator coordinator;
     private int powerProgressBeforeDrag;
     private int imeInsetBottom;
     private int configScrollBaseBottomPadding;
@@ -108,8 +105,7 @@ public final class ConfigFragment extends RfidFragment implements Observer {
 
     @Override
     protected void initView() {
-        connectionDialogs = new ConnectionController(this);
-        settingDialogs = new SettingController(this, this::runOnViewThread,
+        coordinator = new ConfigCoordinator(this, this::runOnViewThread,
                 message -> toast(message));
         statusView = findViewById(R.id.tv_config_status);
         disconnectReasonView = findViewById(R.id.tv_config_disconnect_reason);
@@ -290,12 +286,12 @@ public final class ConfigFragment extends RfidFragment implements Observer {
     protected void initData() {
         session = Session.getInstance(requireActivity().getApplication());
         session.addObserver(this);
+        installSectionFragments();
     }
 
     @Override
     public void onDestroyView() {
-        settingDialogs.dismiss();
-        connectionDialogs.dismissAll();
+        coordinator.dismissAll();
         if (session != null) { session.removeObserver(this); }
         super.onDestroyView();
     }
@@ -348,7 +344,7 @@ public final class ConfigFragment extends RfidFragment implements Observer {
             bleDeviceView.setText(bleDisplayName(state.getDeviceName()));
         }
 
-        connectionDialogs.render(state, session);
+        coordinator.renderConnection(state, session);
         applyModuleUi(state.getModuleSubtype());
         // 连接弹窗结束后，再启动参数初始化弹窗。
     }
@@ -413,7 +409,7 @@ public final class ConfigFragment extends RfidFragment implements Observer {
     private void showDeviceInfo() {
         if (!readerState.isConnected()) { return; }
         if (getParentFragmentManager().findFragmentByTag(DEVICE_INFO_DIALOG_TAG) == null) {
-            new DeviceInfoDialog().show(getParentFragmentManager(), DEVICE_INFO_DIALOG_TAG);
+            new DeviceInfoSheet().show(getParentFragmentManager(), DEVICE_INFO_DIALOG_TAG);
         }
     }
 
@@ -544,10 +540,10 @@ public final class ConfigFragment extends RfidFragment implements Observer {
 
     private void refreshParameters() {
         if (!requireReaderOnline()) { return; }
-        settingDialogs.showWait(R.string.config_refreshing);
+        coordinator.showWait(R.string.config_refreshing);
         session.refreshConfiguration().whenComplete((status, error) ->
                 runOnViewThread(() -> {
-                    settingDialogs.dismiss();
+                    coordinator.dismiss();
                     if (error != null) {
                         Throwable cause = ThrowableUtils.rootCause(error);
                         toast(cause.getMessage() == null
@@ -627,7 +623,7 @@ public final class ConfigFragment extends RfidFragment implements Observer {
     }
 
     private void applyInventoryArea(InventoryArea target, int address, int length) {
-        settingDialogs.showWait(R.string.config_setting_wait);
+        coordinator.showWait(R.string.config_setting_wait);
         session.setInventoryArea(target.getValue(), address, length)
                 .thenApply(status -> {
                     if (status == 0) { session.clearInventory(); }
@@ -635,7 +631,7 @@ public final class ConfigFragment extends RfidFragment implements Observer {
                 })
                 .whenComplete((status, error) -> {
                     runOnViewThread(() -> {
-                        settingDialogs.dismiss();
+                        coordinator.dismiss();
                         if (error != null || status == null || status != 0) {
                             int errorCode = status == null ? -1 : status;
                             Throwable cause = error == null ? null : ThrowableUtils.rootCause(error);
@@ -671,6 +667,19 @@ public final class ConfigFragment extends RfidFragment implements Observer {
     private static int defaultWordLen(InventoryArea area) {
         return area == InventoryArea.C_EPC_RESERVED
                 ? 4 : Config.DEFAULT_INVENTORY_WORD_LEN;
+    }
+
+    private void installSectionFragments() {
+        if (!getChildFragmentManager().isStateSaved()) {
+            if (getChildFragmentManager().findFragmentByTag("config_connection") == null) {
+                getChildFragmentManager().beginTransaction()
+                        .add(ConnectionFragment.newInstance(), "config_connection")
+                        .add(PowerConfigFragment.newInstance(), "config_power")
+                        .add(ProtocolConfigFragment.newInstance(), "config_protocol")
+                        .add(InventoryAreaConfigFragment.newInstance(), "config_inventory_area")
+                        .commitNow();
+            }
+        }
     }
 
     private void showWorkModeDialog() {
@@ -811,7 +820,7 @@ public final class ConfigFragment extends RfidFragment implements Observer {
     private void confirmAndApply(@StringRes int settingName, CharSequence newValueLabel,
             Supplier<CompletableFuture<Integer>> action, @StringRes int failureMessage,
             Runnable rollback) {
-        settingDialogs.confirmAndApply(settingName, newValueLabel, action, failureMessage,
+        coordinator.confirmAndApply(settingName, newValueLabel, action, failureMessage,
                 rollback);
     }
 

@@ -12,7 +12,6 @@ import com.leo.uhf.R;
 import com.leo.uhf.core.aop.SingleClick;
 import com.leo.uhf.core.base.BaseFragment;
 import com.leo.uhf.demo.common.DataCallback;
-import com.leo.uhf.demo.common.DemoNavigation;
 import com.leo.uhf.core.base.BaseActivity;
 import com.leo.uhf.core.widget.SelectDialog;
 import com.leo.uhf.core.util.ThemeModeManager;
@@ -64,11 +63,14 @@ public final class MineFragment extends BaseFragment<BaseActivity> {
         rootView = findViewById(R.id.fl_mine_root);
 
         findViewById(R.id.ll_mine_order).setOnClickListener(
-                v -> DemoNavigation.get().openOrders(requireContext()));
+                v -> startActivity(new android.content.Intent(requireContext(),
+                        com.leo.uhf.demo.order.OrderListActivity.class)));
         findViewById(R.id.ll_mine_shipment).setOnClickListener(
-                v -> DemoNavigation.get().openShipments(requireContext()));
+                v -> startActivity(new android.content.Intent(requireContext(),
+                        com.leo.uhf.demo.shipment.ShipmentQueryActivity.class)));
         findViewById(R.id.ll_mine_feedback).setOnClickListener(
-                v -> DemoNavigation.get().openFeedback(requireContext()));
+                v -> startActivity(new android.content.Intent(requireContext(),
+                        com.leo.uhf.demo.feedback.FeedbackActivity.class)));
         loginButton.setOnClickListener(v -> login());
         findViewById(R.id.ll_mine_theme_setting).setOnClickListener(v -> showThemeDialog());
         bindLoginInputGuard();

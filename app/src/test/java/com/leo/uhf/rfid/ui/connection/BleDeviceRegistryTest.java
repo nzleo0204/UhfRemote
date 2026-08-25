@@ -1,4 +1,4 @@
-package com.leo.uhf.rfid.ui.connection;
+package com.leo.uhf.rfid.connection;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
