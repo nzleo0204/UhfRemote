@@ -69,25 +69,25 @@
             android:windowSoftInputMode="adjustResize" />
 
         <service
-            android:name="com.leo.uhf.rfid.platform.android.service.ReaderConnectionService"
+            android:name="com.leo.uhf.rfid.service.ReaderConnectionService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="connectedDevice" />
 
         <activity
-            android:name=".business.order.ui.OrderListActivity"
+            android:name=".demo.order.ui.OrderListActivity"
             android:exported="false"
             android:label="@string/order_progress_title"
             android:launchMode="singleTop" />
 
         <activity
-            android:name=".business.shipment.ui.ShipmentQueryActivity"
+            android:name=".demo.shipment.ui.ShipmentQueryActivity"
             android:exported="false"
             android:label="@string/shipment_query_title"
             android:launchMode="singleTop" />
 
         <activity
-            android:name=".business.feedback.ui.FeedbackActivity"
+            android:name=".demo.feedback.ui.FeedbackActivity"
             android:exported="false"
             android:label="@string/feedback_title"
             android:launchMode="singleTop"

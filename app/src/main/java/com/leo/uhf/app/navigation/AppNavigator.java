@@ -2,10 +2,10 @@ package com.leo.uhf.app.navigation;
 
 import android.content.Context;
 import androidx.annotation.NonNull;
-import com.leo.uhf.business.common.navigation.BusinessNavigator;
-import com.leo.uhf.business.feedback.ui.FeedbackActivity;
-import com.leo.uhf.business.order.ui.OrderListActivity;
-import com.leo.uhf.business.shipment.ui.ShipmentQueryActivity;
+import com.leo.uhf.demo.common.navigation.BusinessNavigator;
+import com.leo.uhf.demo.feedback.ui.FeedbackActivity;
+import com.leo.uhf.demo.order.ui.OrderListActivity;
+import com.leo.uhf.demo.shipment.ui.ShipmentQueryActivity;
 
 /** Application-owned destinations for independently packaged business features. */
 public final class AppNavigator implements BusinessNavigator {
