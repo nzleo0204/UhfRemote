@@ -276,7 +276,7 @@
                 android:layout_height="@dimen/dp_48"
                 android:gravity="center_vertical"
                 android:visibility="gone">
-                <com.leo.uhf.core.ui.widget.IpAddressInputView
+                <com.leo.uhf.rfid.ui.config.IpAddressInputView
                     android:id="@+id/et_config_wifi_ip"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/dp_44"

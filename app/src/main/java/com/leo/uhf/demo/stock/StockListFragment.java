@@ -9,7 +9,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.leo.uhf.R;
 import com.leo.uhf.core.ui.base.BaseFragment;
-import com.leo.uhf.core.data.DataCallback;
+import com.leo.uhf.demo.common.DataCallback;
 import com.leo.uhf.core.ui.base.BaseActivity;
 import com.scwang.smart.refresh.layout.SmartRefreshLayout;
 import com.scwang.smart.refresh.layout.api.RefreshLayout;

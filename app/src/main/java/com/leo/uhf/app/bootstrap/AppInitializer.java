@@ -1,41 +1,25 @@
 package com.leo.uhf.app.bootstrap;
 
 import android.app.Application;
-import android.content.Context;
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 import cn.wandersnail.ble.EasyBLE;
 import cn.wandersnail.ble.ScanConfiguration;
 import cn.wandersnail.ble.ScannerType;
 import cn.wandersnail.commons.poster.ThreadMode;
-import com.hjq.bar.TitleBar;
 import com.hjq.core.manager.ActivityManager;
-import com.hjq.http.EasyConfig;
 import com.hjq.toast.Toaster;
 import com.leo.uhf.R;
 import com.leo.uhf.app.crash.CrashHandler;
 import com.leo.uhf.app.navigation.AppNavigator;
 import com.leo.uhf.demo.common.DemoNavigation;
-import com.leo.uhf.core.network.http.model.RequestHandler;
-import com.leo.uhf.core.network.http.model.RequestServer;
 import com.leo.uhf.core.util.AppConfig;
-import com.leo.uhf.core.util.DebugLoggerTree;
-import com.leo.uhf.core.util.MaterialHeader;
-import com.leo.uhf.core.util.SmartBallPulseFooter;
-import com.leo.uhf.core.util.ThemeModeManager;
-import com.leo.uhf.core.util.TitleBarStyle;
-import com.leo.uhf.core.util.ToastInterceptor;
-import com.leo.uhf.core.util.ToastStyle;
 import com.leo.uhf.rfid.core.Session;
 import com.leo.uhf.rfid.core.Progress;
 import com.leo.uhf.rfid.service.NotificationConfig;
 import com.leo.uhf.app.MainActivity;
-import com.scwang.smart.refresh.layout.SmartRefreshLayout;
 import com.tencent.bugly.library.Bugly;
 import com.tencent.bugly.library.BuglyBuilder;
 import com.tencent.mmkv.MMKV;
-import okhttp3.OkHttpClient;
-import timber.log.Timber;
 
 /** 负责应用依赖装配和第三方 SDK 初始化。 */
 public final class AppInitializer {
@@ -43,7 +27,6 @@ public final class AppInitializer {
 
     public static void initializeApplication(@NonNull Application application) {
         MMKV.initialize(application);
-        ThemeModeManager.applyStoredMode();
         DemoNavigation.initialize(new AppNavigator());
 
         ScanConfiguration scanConfiguration = new ScanConfiguration()
@@ -57,40 +40,14 @@ public final class AppInitializer {
                 .build();
         easyBle.setLogEnabled(AppConfig.isDebug());
         easyBle.initialize(application);
-
-        if (AppConfig.isLogEnable()) {
-            Timber.plant(new DebugLoggerTree());
-        }
-        TitleBar.setGlobalStyle(new TitleBarStyle());
-        SmartRefreshLayout.setDefaultRefreshHeaderCreator((context, layout) ->
-                new MaterialHeader(context).setColorSchemeColors(
-                        ContextCompat.getColor(context, R.color.common_accent_color)));
-        SmartRefreshLayout.setDefaultRefreshFooterCreator(
-                (context, layout) -> new SmartBallPulseFooter(context));
-        SmartRefreshLayout.setDefaultRefreshInitializer((context, layout) -> layout
-                .setEnableHeaderTranslationContent(true)
-                .setEnableFooterTranslationContent(true)
-                .setEnableFooterFollowWhenNoMoreData(true)
-                .setEnableLoadMoreWhenContentNotFull(false)
-                .setEnableOverScrollDrag(false));
-
-        Toaster.init(application, new ToastStyle());
+        Toaster.init(application);
         Toaster.setDebugMode(AppConfig.isDebug());
-        Toaster.setInterceptor(new ToastInterceptor());
         CrashHandler.register(application);
 
         BuglyBuilder builder = new BuglyBuilder(AppConfig.getBuglyId(), AppConfig.getBuglyKey());
         builder.debugMode = AppConfig.isDebug();
         Bugly.init(application, builder);
         ActivityManager.getInstance().init(application);
-
-        OkHttpClient okHttpClient = new OkHttpClient.Builder().build();
-        EasyConfig.with(okHttpClient)
-                .setLogEnabled(AppConfig.isLogEnable())
-                .setServer(new RequestServer())
-                .setHandler(new RequestHandler(application))
-                .setRetryCount(1)
-                .into();
     }
 
     public static void initializeReader(@NonNull Application application) {

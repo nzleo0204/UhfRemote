@@ -17,7 +17,7 @@ import com.hjq.permissions.XXPermissions;
 import com.hjq.permissions.permission.PermissionLists;
 import com.leo.uhf.R;
 import com.leo.uhf.core.aop.SingleClick;
-import com.leo.uhf.core.data.DataCallback;
+import com.leo.uhf.demo.common.DataCallback;
 import com.leo.uhf.core.ui.base.PageActivity;
 import java.io.File;
 import java.io.FileOutputStream;

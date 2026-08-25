@@ -44,7 +44,7 @@ import com.leo.uhf.rfid.ui.config.ConnectionController;
 import com.leo.uhf.rfid.ui.config.SettingController;
 import com.leo.uhf.rfid.ui.connection.SerialConfigDialog;
 import com.leo.uhf.rfid.ui.common.RfidFragment;
-import com.leo.uhf.core.ui.widget.IpAddressInputView;
+import com.leo.uhf.rfid.ui.config.IpAddressInputView;
 import com.leo.uhf.core.util.ThrowableUtils;
 import com.leo.uhf.core.util.ViewUtils;
 import com.hjq.base.BaseDialog;

@@ -3,7 +3,7 @@ package com.leo.uhf.demo.auth;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.TextUtils;
-import com.leo.uhf.core.data.DataCallback;
+import com.leo.uhf.demo.common.DataCallback;
 import java.util.Random;
 
 /** 认证示例数据。Demo 用途，返回内存构造的 Mock 数据。 */

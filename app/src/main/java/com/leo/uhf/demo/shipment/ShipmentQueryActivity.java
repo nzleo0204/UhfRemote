@@ -4,7 +4,7 @@ import android.content.Context;
 import android.content.Intent;
 import androidx.recyclerview.widget.RecyclerView;
 import com.leo.uhf.R;
-import com.leo.uhf.core.data.DataCallback;
+import com.leo.uhf.demo.common.DataCallback;
 import com.leo.uhf.demo.common.PagedQueryActivity;
 import java.util.List;
 

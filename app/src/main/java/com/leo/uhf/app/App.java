@@ -2,9 +2,7 @@ package com.leo.uhf.app;
 
 import android.app.Application;
 import com.hjq.core.manager.ActivityManager;
-import com.leo.uhf.core.aop.Log;
 import com.leo.uhf.app.bootstrap.AppInitializer;
-import com.leo.uhf.core.manager.OrientationManager;
 
 /** 应用入口 */
 public final class App extends Application {
@@ -12,13 +10,10 @@ public final class App extends Application {
 
     public static App getInstance() { return instance; }
 
-    @Log("启动耗时")
     @Override
     public void onCreate() {
         super.onCreate();
         instance = this;
-
-        OrientationManager.register(this);
 
         // 如果当前的进程不是主进程的话，则不进行第三方框架的初始化
         if (!ActivityManager.isMainProcess(this)) {

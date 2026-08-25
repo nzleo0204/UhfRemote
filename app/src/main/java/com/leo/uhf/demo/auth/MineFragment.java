@@ -11,7 +11,7 @@ import androidx.core.content.ContextCompat;
 import com.leo.uhf.R;
 import com.leo.uhf.core.aop.SingleClick;
 import com.leo.uhf.core.ui.base.BaseFragment;
-import com.leo.uhf.core.data.DataCallback;
+import com.leo.uhf.demo.common.DataCallback;
 import com.leo.uhf.demo.common.DemoNavigation;
 import com.leo.uhf.core.ui.base.BaseActivity;
 import com.leo.uhf.core.ui.dialog.SelectDialog;

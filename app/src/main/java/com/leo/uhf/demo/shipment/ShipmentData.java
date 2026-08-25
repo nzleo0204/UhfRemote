@@ -1,16 +1,13 @@
 package com.leo.uhf.demo.shipment;
 
 import android.text.TextUtils;
-import com.leo.uhf.core.data.DataCallback;
-import com.leo.uhf.core.data.mock.BaseMockRepository;
+import com.leo.uhf.demo.common.DataCallback;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
 /** 发运示例数据。Demo 用途，返回内存构造的 Mock 数据。 */
 public final class ShipmentData {
-    private static final MockResponder MOCK = new MockResponder();
-
     private ShipmentData() {}
 
     public static void queryShipments(String keyword, ShipmentStatus filter,
@@ -27,7 +24,7 @@ public final class ShipmentData {
                 result.add(shipment);
             }
         }
-        MOCK.respondMock(callback, result, List.of());
+        DataCallback.respondMock(callback, result, List.of());
     }
 
     private static List<Shipment> data() {
@@ -66,9 +63,4 @@ public final class ShipmentData {
                         "Alien H3 标准型", List.of()));
     }
 
-    private static final class MockResponder extends BaseMockRepository {
-        <T> void respondMock(DataCallback<T> callback, T data, T emptyData) {
-            super.respond(callback, data, emptyData);
-        }
-    }
 }

@@ -1,4 +1,4 @@
-package com.leo.uhf.core.ui.widget;
+package com.leo.uhf.rfid.ui.config;
 
 import android.content.Context;
 import android.text.Editable;
